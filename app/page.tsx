@@ -5,7 +5,9 @@ import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import { Events } from "./components/Events";
 import { Research } from "./components/Research";
+
 import { Board } from "./components/Board";
+import Footer from "./components/Footer";
 
 export default function Home() {
   return (
@@ -19,7 +21,9 @@ export default function Home() {
           <Events />
           <Research />
           <Board />
+
         </main>
+        <Footer />
       </SmoothScrollProvider>
     </>
   );
