@@ -7,21 +7,21 @@
   --font-neu: var(--font-neu-medium), var(--font-neu-light), var(--font-neu-roman), system-ui, sans-serif;
   --radius: 0.625rem;
   /* Restore original app background and text colors so Tailwind base uses them */
-  --background: #EFEAE3;
-  --foreground: #1a1a1a;
+  --background: #000000;
+  --foreground: #FFFFFF;
   /* Ensure Tailwind's font-sans maps to our Neu font stack */
   --font-geist-sans: var(--font-neu);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
+  --primary: #1E90FF;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.001 286.375);
   --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
+  --accent: #6EC1FF;
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0.004 286.32);
@@ -108,7 +108,7 @@ p {
 *{ margin:0; padding:0; box-sizing:border-box; }
 html, body{ height:100%; width:100%; }
 
-body{ font-family: var(--font-neu); background:#EFEAE3; }
+body{ font-family: var(--font-neu); background:#000000; color:#FFFFFF; }
 
 .dark {
   --background: oklch(0.141 0.005 285.823);

@@ -1,0 +1,33 @@
+.section {
+  background: #000;
+  color: #fff;
+  padding: 4rem 2rem 2rem;
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid #1e90ff55;
+  background: linear-gradient(150deg, #091022, #02050d);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 0 30px #1e90ff1e;
+}
+
+.kicker {
+  color: #6ec1ff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.inner h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.inner p {
+  color: #d6e5ff;
+  line-height: 1.65;
+  margin-bottom: 0.7rem;
+}

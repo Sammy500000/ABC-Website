@@ -1,13 +1,9 @@
 import SmoothScrollProvider from "./components/SmoothScrollProvider";
 import Loader from "./components/Loader";
-import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Marquee from "./components/Marquee";
-import { Events } from "./components/Events";
-import { Research } from "./components/Research";
-
-import { Board } from "./components/Board";
-import Footer from "./components/Footer";
+import About from "./components/About";
+import Faculty from "./components/Faculty";
+import Newsletter from "./components/Newsletter";
 
 export default function Home() {
   return (
@@ -15,15 +11,11 @@ export default function Home() {
       <Loader />
       <SmoothScrollProvider>
         <main id="main">
-          <Navbar />
           <Hero />
-          <Marquee />
-          <Events />
-          <Research />
-          <Board />
-
+          <About />
+          <Faculty />
+          <Newsletter />
         </main>
-        <Footer />
       </SmoothScrollProvider>
     </>
   );

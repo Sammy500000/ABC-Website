@@ -1,10 +1,10 @@
 .footer {
-  background: #EFEAE3;
-  color: #1a1a1a;
-  border-top: 1.5px solid #FE320A;
+  background: #020611;
+  color: #d8e6ff;
+  border-top: 1px solid #1e90ff55;
   font-family: var(--font-neu);
-  padding: 2vw 0 0.5vw;
-  margin-top: 4vw;
+  padding: 2rem 0 0.75rem;
+  margin-top: 2rem;
 }
 
 .container {
@@ -14,72 +14,56 @@
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
-  padding: 0 2vw;
-  gap: 2vw;
+  padding: 0 2rem;
+  gap: 1rem;
 }
 
 .left {
   display: flex;
   flex-direction: column;
-  gap: 0.5vw;
+  gap: 0.35rem;
 }
 
 .brand {
-  font-size: 2vw;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
   font-weight: 600;
-  letter-spacing: 0.5px;
-  color: #FE320A;
+  color: #6ec1ff;
 }
 
 .tagline {
-  font-size: 1vw;
-  color: #666;
-  font-weight: 400;
+  font-size: 0.95rem;
+  color: #a9c8ff;
 }
 
 .right {
   display: flex;
-  gap: 2vw;
+  gap: 1rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .link {
-  color: #FE320A;
+  color: #6ec1ff;
   text-decoration: none;
-  font-size: 1vw;
+  font-size: 0.95rem;
   font-weight: 500;
-  transition: color 0.2s;
 }
+
 .link:hover {
-  color: #d62a08;
+  color: #ffffff;
 }
 
 .bottom {
   text-align: center;
-  font-size: 0.95vw;
-  color: #888;
-  margin-top: 1vw;
-  padding-bottom: 0.5vw;
+  font-size: 0.85rem;
+  color: #89a8df;
+  margin-top: 1rem;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .container {
     flex-direction: column;
     align-items: flex-start;
-    gap: 3vw;
-    padding: 0 4vw;
-  }
-  .brand {
-    font-size: 6vw;
-  }
-  .tagline {
-    font-size: 3vw;
-  }
-  .link {
-    font-size: 3vw;
-  }
-  .bottom {
-    font-size: 2.5vw;
-    margin-top: 3vw;
+    padding: 0 1rem;
   }
 }

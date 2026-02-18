@@ -1,33 +1,48 @@
 "use client";
+
+import Link from "next/link";
 import { useState } from "react";
 import styles from "./navbar.module.css";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+
   return (
     <>
       <nav className={styles.nav}>
         <div className={styles.logoGroup}>
-          <img
-            className={`${styles.logo} ${open ? styles.hidden : ""}`}
-            src="./abcblacklogo.svg"
-            alt="logo"
-          />
-          <img
-            className={`${styles.logo1} ${open ? styles.hidden : ""}`}
-            src="./vit-logo.svg"
-            alt="logo"
-          />
+          <Link href="/" className={styles.logoLink}>
+            <img className={styles.logo} src="/abcblacklogo.svg" alt="AlphaBioCell logo" />
+          </Link>
         </div>
+
         <div className={styles.links}>
-          <h4><a href="#">Events</a></h4>
-          <h4><a href="#">Research</a></h4>
-          <h4><a href="#">Board</a></h4>
+          <Link href="/">Home</Link>
+          <Link href="/events">Events</Link>
+          <Link href="/board">Board</Link>
+          <Link href="/alphaforge">AlphaForge</Link>
         </div>
-        <h3 className={styles.menuBtn} onClick={() => setOpen(!open)}>Menu</h3>
+
+        <button className={styles.menuBtn} onClick={() => setOpen((v) => !v)} type="button">
+          Menu
+        </button>
       </nav>
+
       <div className={`${styles.full} ${open ? styles.fullOpen : ""}`}>
-        <div className={styles.fullInner} />
+        <div className={styles.fullInner}>
+          <Link href="/" onClick={() => setOpen(false)}>
+            Home
+          </Link>
+          <Link href="/events" onClick={() => setOpen(false)}>
+            Events
+          </Link>
+          <Link href="/board" onClick={() => setOpen(false)}>
+            Board
+          </Link>
+          <Link href="/alphaforge" onClick={() => setOpen(false)}>
+            AlphaForge
+          </Link>
+        </div>
       </div>
     </>
   );

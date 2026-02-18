@@ -156,7 +156,7 @@ const researchCards = researchItems.map((item) => ({
 
 export function Research() {
   const items = researchCards.map((card, index) => (
-    <Card key={`${card.title}-${index}`} card={card as any} index={index} layout={true} />
+    <Card key={`${card.title}-${index}`} card={card} index={index} layout={true} />
   ));
 
   return (

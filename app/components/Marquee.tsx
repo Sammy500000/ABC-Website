@@ -31,7 +31,7 @@ export default function Marquee() {
         <div className={styles.sideBySideLayout}>
           <div className={styles.bioSection}>
             <p className={styles.bioText}>
-              We believe <span className={styles.bioHighlight}>biotechnology is more than a discipline</span>, it's a launchpad for leadership, a catalyst for innovation, and a driving force for change. <span className={styles.bioHighlight}>At the heart of our vision lies bio</span>:  a symbol of growth and possibility, enabling young innovators to breathe ideas, use opportunities, and create solutions that shape the future.
+              We believe <span className={styles.bioHighlight}>biotechnology is more than a discipline</span>, it&apos;s a launchpad for leadership, a catalyst for innovation, and a driving force for change. <span className={styles.bioHighlight}>At the heart of our vision lies bio</span>:  a symbol of growth and possibility, enabling young innovators to breathe ideas, use opportunities, and create solutions that shape the future.
             </p>
           </div>
 

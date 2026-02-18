@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type LocomotiveScroll from "locomotive-scroll";
 
 export default function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -9,12 +10,12 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
     if (typeof window === "undefined") return;
     if (!containerRef.current) return;
 
-    let scrollInstance: any;
+    let scrollInstance: LocomotiveScroll | undefined;
 
     const init = async () => {
-      const module = await import("locomotive-scroll");
-      const LocomotiveScroll = module.default;
-      scrollInstance = new LocomotiveScroll({
+      const locoModule = await import("locomotive-scroll");
+      const LocomotiveScrollClass = locoModule.default;
+      scrollInstance = new LocomotiveScrollClass({
         el: containerRef.current as HTMLElement,
         smooth: true,
       });
