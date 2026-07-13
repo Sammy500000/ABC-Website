@@ -4,7 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { createPortal } from "react-dom";
 import { useOutsideClick } from "../hooks/use-outside-click";
-import styles from "./board.module.css";
+import { X, Linkedin, Users, Facebook, Twitter, Instagram } from "lucide-react";
 
 export function Board() {
   const [active, setActive] = useState<(typeof cards)[number] | boolean | null>(
@@ -20,7 +20,6 @@ export function Board() {
   }, []);
 
   useEffect(() => {
-
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setActive(false);
@@ -29,8 +28,6 @@ export function Board() {
 
     if (active && typeof active === "object") {
       document.body.style.overflow = "hidden";
-
-      // Prevent immediate outside-click close from the opening click
       justOpenedRef.current = true;
       setTimeout(() => {
         justOpenedRef.current = false;
@@ -68,243 +65,166 @@ export function Board() {
     <>
       {mounted
         ? createPortal(
-            <AnimatePresence>
-              {active && typeof active === "object" ? (
-                <div className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto p-4 md:p-10">
-                  {/* Background overlay */}
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="fixed inset-0 z-[1000] h-full w-full bg-black/70 backdrop-blur-sm"
-                  />
+          <AnimatePresence>
+            {active && typeof active === "object" ? (
+              <div className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto p-4 md:p-10">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-[1000] h-full w-full bg-[#0B1015]/80 backdrop-blur-sm"
+                />
 
-                  {/* Modal */}
-                  <motion.div
-                    key={`modal-${(active as any)?.title}-${id}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    layoutId={`card-${(active as any)?.title}-${id}`}
-                    ref={ref}
-                    className="relative z-[1010] w-full max-w-[500px] max-h-[90vh] flex flex-col bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden shadow-xl box-border !p-6 md:!p-8 gap-4"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={(active as any)?.title}
-                    onMouseDown={(e) => e.stopPropagation()}
-                  >
-                    <motion.div layoutId={`image-${(active as any)?.title}-${id}`}>
-                      <img
-                        width={200}
-                        height={200}
-                        src={(active as any)?.src}
-                        alt={(active as any)?.title}
-                        className="w-full h-80 object-cover object-top"
-                      />
-                    </motion.div>
-
-                    <button
-                      className="absolute top-3 right-3 z-[1020] flex h-8 w-8 items-center justify-center rounded-full bg-white text-black shadow"
-                      onClick={() => {
-                        setActive(null);
-                      }}
-                      aria-label="Close"
-                    >
-                      <CloseIcon />
-                    </button>
-
-                    <div>
-                      <div className="flex justify-between items-start gap-4 px-6 py-4">
-                        <div className="space-y-1 pr-2">
-                          <motion.h3
-                            layoutId={`title-${(active as any)?.title}-${id}`}
-                            className="font-medium text-neutral-700 dark:text-neutral-200 text-base leading-snug"
-                          >
-                            {(active as any)?.title}
-                          </motion.h3>
-                          <motion.p
-                            layoutId={`description-${(active as any)?.description}-${id}`}
-                            className="text-neutral-600 dark:text-neutral-400 text-base leading-relaxed"
-                          >
-                            {(active as any)?.description}
-                          </motion.p>
-                        </div>
-
-                        <motion.a
-                          layout
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          href={(active as any)?.ctaLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center h-10 w-10 rounded-full bg-[#0A66C2] hover:bg-[#084d94] text-white shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A66C2]/50"
-                          aria-label="Connect on LinkedIn"
-                        >
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-6 w-6" aria-hidden="true">
-                            <path d="M20.447 20.452H17.21v-5.569c0-1.329-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.943v5.663H9.001V9h3.106v1.561h.044c.433-.82 1.49-1.685 3.067-1.685 3.282 0 3.888 2.16 3.888 4.972v6.604zM5.337 7.433a1.804 1.804 0 1 1 0-3.609 1.804 1.804 0 0 1 0 3.609zM6.957 20.452H3.714V9h3.243v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                          </svg>
-                        </motion.a>
-                      </div>
-                      <div className="pt-2 relative px-6 pb-8">
-                        <motion.div
-                          layout
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          className="text-neutral-600 text-sm md:text-base leading-relaxed max-h-[40vh] overflow-auto dark:text-neutral-400 p-6 space-y-4 [mask:linear-gradient(to_bottom,white,white,rgba(255,255,255,0.75)_93%,transparent_100%)] [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch]"
-                        >
-                          {typeof (active as any)?.content === "function"
-                            ? (active as any)?.content()
-                            : (active as any)?.content}
-                        </motion.div>
-                      </div>
-                    </div>
+                <motion.div
+                  key={`modal-${(active as any)?.title}-${id}`}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ type: "spring", duration: 0.5, bounce: 0.2 }}
+                  layoutId={`card-${(active as any)?.title}-${id}`}
+                  ref={ref}
+                  className="relative z-[1010] w-full max-w-[500px] max-h-[90vh] flex flex-col glass-panel rounded-3xl overflow-hidden shadow-2xl"
+                >
+                  <motion.div layoutId={`image-${(active as any)?.title}-${id}`}>
+                    <img
+                      src={(active as any)?.src}
+                      alt={(active as any)?.title}
+                      className="w-full h-80 object-cover object-top"
+                    />
                   </motion.div>
-                </div>
-              ) : null}
-            </AnimatePresence>,
-            document.body,
-          )
-        : null}
 
-      {/* Centered Board section with 3/4/4 rows and smaller cards */}
-      <section className="w-full flex justify-center py-12">
-        <div className="w-full max-w-6xl px-4">
-          <h2 className={`${styles.boardTitle} site-font`}>
-            Meet the Board
-          </h2>
-          <p className={`${styles.boardSubtitle} site-font`}>
-            The passionate minds driving innovation and excellence in biotechnology
-          </p>
-          {rows.map((row, rowIdx) => {
-            if (rowIdx === 0) {
-              return (
-                <div key={`row-${rowIdx}`} className="w-full flex justify-center gap-6">
-                  {row.map((card) => (
-                    <motion.div
-                      layoutId={`card-${card.title}-${id}`}
-                      key={card.title}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActive(card);
-                      }}
-                      className={`${styles.boardCard} p-3 flex flex-col hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-lg cursor-pointer`}
-                    >
-                      <div className="flex gap-3 flex-col w-full">
-                        <motion.div layoutId={`image-${card.title}-${id}`}>
-                          <img
-                            width={100}
-                            height={100}
-                            src={card.src}
-                            alt={card.title}
-                            className="h-40 w-full rounded-md object-cover object-top"
-                          />
-                        </motion.div>
-                        <div className="flex justify-center items-center flex-col">
-                          <motion.h3
-                            layoutId={`title-${card.title}-${id}`}
-                            className="font-medium text-neutral-800 dark:text-neutral-200 text-center md:text-left text-sm site-font"
-                          >
-                            {card.title}
-                          </motion.h3>
-                          <motion.p
-                            layoutId={`description-${card.description}-${id}`}
-                            className="text-neutral-600 dark:text-neutral-400 text-center md:text-left text-xs site-font"
-                          >
-                            {card.description}
-                          </motion.p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              );
-            }
-
-            return (
-              <div
-                key={`row-${rowIdx}`}
-                className={`${styles.boardRow} ${rowIdx === 0 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"} ${rowIdx > 0 ? styles.boardRowSpacing : ""}`}
-              >
-                {row.map((card) => (
-                  <motion.div
-                    layoutId={`card-${card.title}-${id}`}
-                    key={card.title}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActive(card);
-                    }}
-                    className={`${styles.boardCard} p-3 flex flex-col hover:bg-neutral-50 dark:hover:bg-neutral-800 rounded-lg cursor-pointer`}
+                  <button
+                    className="absolute top-4 right-4 z-[1020] flex h-10 w-10 items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-white hover:bg-white/10 transition-colors group"
+                    onClick={() => setActive(null)}
+                    aria-label="Close"
                   >
-                    <div className="flex gap-3 flex-col w-full">
-                      <motion.div layoutId={`image-${card.title}-${id}`}>
-                        <img
-                          width={100}
-                          height={100}
-                          src={card.src}
-                          alt={card.title}
-                          className="h-40 w-full rounded-md object-cover object-top"
-                        />
-                      </motion.div>
-                      <div className="flex justify-center items-center flex-col">
+                    <X size={20} className="group-hover:rotate-90 transition-transform duration-300" />
+                  </button>
+
+                  <div className="flex flex-col flex-1 overflow-hidden bg-[#090e13] relative">
+                    <div className="absolute top-0 right-0 w-[150px] h-[150px] bg-primary/10 blur-[60px] rounded-full pointer-events-none" />
+
+                    <div className="flex justify-between items-start gap-4 p-8 pb-4" style={{ margin: "5px" }}>
+                      <div className="space-y-1">
                         <motion.h3
-                          layoutId={`title-${card.title}-${id}`}
-                          className="font-medium text-neutral-800 dark:text-neutral-200 text-center md:text-left text-sm"
+                          layoutId={`title-${(active as any)?.title}-${id}`}
+                          className="font-heading font-bold text-2xl text-white tracking-wide"
                         >
-                          {card.title}
+                          {(active as any)?.title}
                         </motion.h3>
                         <motion.p
-                          layoutId={`description-${card.description}-${id}`}
-                          className="text-neutral-600 dark:text-neutral-400 text-center md:text-left text-xs"
+                          layoutId={`description-${(active as any)?.description}-${id}`}
+                          className="text-primary font-medium tracking-wide uppercase text-sm"
                         >
-                          {card.description}
+                          {(active as any)?.description}
                         </motion.p>
                       </div>
+
+                      <motion.a
+                        layout
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        href={(active as any)?.ctaLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center h-12 w-12 rounded-full border border-primary/30 bg-primary/10 hover:bg-primary/20 hover:border-primary/50 hover:shadow-[0_0_15px_rgba(0,242,254,0.4)] text-primary shrink-0 transition-all duration-300"
+                        aria-label="Connect on LinkedIn"
+                      >
+                        <Linkedin size={20} />
+                      </motion.a>
                     </div>
-                  </motion.div>
-                ))}
+
+                    <div className="px-8 pb-8 overflow-y-auto hide-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden" style={{ marginTop: "5px", marginLeft: "10px", marginBottom: "10px", marginRight: "10px" }}>
+                      <motion.div
+                        layout
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="text-slate-300 text-base leading-relaxed space-y-4"
+                      >
+                        {typeof (active as any)?.content === "function"
+                          ? (active as any)?.content()
+                          : (active as any)?.content}
+                      </motion.div>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
-            );
-          })}
+            ) : null}
+          </AnimatePresence>,
+          document.body
+        )
+        : null}
+
+      <section className="w-full flex justify-center mt-12 overflow-hidden relative">
+        {/* Background decorative effects */}
+        <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-primary/5 blur-[150px] rounded-full translate-y--1/2 pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
+
+        <div className="w-full max-w-6xl px-6 relative z-10">
+          <div className="text-center mb-16" style={{ marginTop: "20px", marginBottom: "20px" }}>
+            <div className="inline-flex items-center justify-center p-3 bg-white/5 rounded-full mb-6 border border-white/10 shadow-[0_0_15px_rgba(255,255,255,0.05)]">
+              <Users className="text-primary w-6 h-6" />
+            </div>
+            <h2 className="text-5xl md:text-6xl font-heading font-bold text-white mb-4 tracking-widest" style={{ marginBottom: "10px" }}>
+              MEET THE <span className="text-gradient">BOARD</span>
+            </h2>
+            <p className="text-slate-400 font-sans text-lg mx-auto">
+              The passionate minds driving innovation and excellence in biotechnology at Vellore Institute of Technology.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 pb-20" style={{ marginTop: "50px", marginBottom: "50px" }}>
+            {cards.map((card, idx) => (
+              <motion.div
+                layoutId={`card-${card.title}-${id}`}
+                key={card.title}
+                onClick={() => setActive(card)}
+                className="group flex flex-col pt-6 px-6 pb-0 bg-[#1c2128] rounded-[2px] cursor-pointer hover:bg-[#222831] border border-white/5 transition-colors duration-300 relative overflow-hidden h-[380px] md:h-[420px]"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: (idx % 3) * 0.1 }}
+              >
+                <div className="flex justify-between items-start mb-6 z-10" style={{ margin: "5px" }}>
+                  <div className="flex flex-col text-left">
+                    <motion.p
+                      layoutId={`description-${card.description}-${id}`}
+                      className="text-[#1e90ff] font-medium text-[11px] mb-1.5 uppercase tracking-wider"
+                    >
+                      {card.description}
+                    </motion.p>
+                    <motion.h3
+                      layoutId={`title-${card.title}-${id}`}
+                      className="font-heading font-bold text-white text-lg tracking-wide"
+                    >
+                      {card.title}
+                    </motion.h3>
+                  </div>
+                  <div className="flex items-center gap-3 text-slate-400 mt-1">
+                    <Facebook size={14} className="hover:text-white transition-colors" />
+                    <Twitter size={14} className="hover:text-white transition-colors" />
+                    <Instagram size={14} className="hover:text-white transition-colors" />
+                  </div>
+                </div>
+
+                <motion.div layoutId={`image-${card.title}-${id}`} className="w-full mt-auto bg-[#e5e5e5] flex-1 overflow-hidden relative">
+                  <img
+                    src={card.src}
+                    alt={card.title}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </motion.div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
     </>
   );
 }
-
-export const CloseIcon = () => {
-  return (
-    <motion.svg
-      initial={{
-        opacity: 0,
-      }}
-      animate={{
-        opacity: 1,
-      }}
-      exit={{
-        opacity: 0,
-        transition: {
-          duration: 0.05,
-        },
-      }}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4 text-black"
-    >
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M18 6l-12 12" />
-      <path d="M6 6l12 12" />
-    </motion.svg>
-  );
-};
 
 const cards = [
   {

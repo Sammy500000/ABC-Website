@@ -1,10 +1,10 @@
 .footer {
-  background: #EFEAE3;
-  color: #1a1a1a;
-  border-top: 1.5px solid #FE320A;
+  background: #1A1A1A;
+  color: #EFEAE3;
+  border-top: 1.5px solid #1E90FF;
   font-family: var(--font-neu);
   padding: 2vw 0 0.5vw;
-  margin-top: 4vw;
+  margin-top: 0vw;
 }
 
 .container {
@@ -28,12 +28,12 @@
   font-size: 2vw;
   font-weight: 600;
   letter-spacing: 0.5px;
-  color: #FE320A;
+  color: #1E90FF;
 }
 
 .tagline {
   font-size: 1vw;
-  color: #666;
+  color: #EEE;
   font-weight: 400;
 }
 
@@ -44,20 +44,20 @@
 }
 
 .link {
-  color: #FE320A;
+  color: #1E90FF;
   text-decoration: none;
   font-size: 1vw;
   font-weight: 500;
   transition: color 0.2s;
 }
 .link:hover {
-  color: #d62a08;
+  color: #0B0AFF;
 }
 
 .bottom {
   text-align: center;
   font-size: 0.95vw;
-  color: #888;
+  color: #EEE;
   margin-top: 1vw;
   padding-bottom: 0.5vw;
 }

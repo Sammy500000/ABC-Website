@@ -1,34 +1,39 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import localFont from "next/font/local";
+import { Inter, Outfit } from "next/font/google";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
-const neuMedium = localFont({
-  src: "../public/fonts/NeueHaasDisplayMediu.ttf",
-  variable: "--font-neu-medium",
+// Body font
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
-const neuLight = localFont({
-  src: "../public/fonts/NeueHaasDisplayLight.ttf",
-  variable: "--font-neu-light",
-  weight: "100",
-  display: "swap",
-});
-const neuRoman = localFont({
-  src: "../public/fonts/NeueHaasDisplayRoman.ttf",
-  variable: "--font-neu-roman",
-  weight: "200",
+
+// Heading font
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "AlphaBioCell",
+  title: "AlphaBioCell | VIT",
+  description: "The technical club that innovates at the intersection of biology and technology.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en">
-      <body className={`${neuMedium.variable} ${neuLight.variable} ${neuRoman.variable}`}>
+    <html lang="en" className="dark scroll-smooth">
+      <body className={`${inter.variable} ${outfit.variable} font-sans bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground overflow-x-hidden`}>
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

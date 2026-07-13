@@ -12,7 +12,7 @@
   position:absolute;
   font-size: clamp(28px,4vw,64px);
   color: transparent;
-  background: linear-gradient(to right, orange, orangered);
+  background: linear-gradient(to right, #1e90ff, #0b2f5a);
   -webkit-background-clip: text;
   opacity: 0;
   animation: load 1s linear 1s both;

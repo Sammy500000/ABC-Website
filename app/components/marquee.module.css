@@ -1,9 +1,9 @@
 .page2 { 
   position: relative; 
   min-height: 100vh; 
-  background: #EFEAE3; 
+  background: #000; 
   padding: 6vw 0 2vw; 
-  color: #1a1a1a; 
+  color: #fff; 
   overflow: hidden;
 }
 
@@ -34,7 +34,7 @@
   width: 70px; 
   height: 70px; 
   border-radius: 50%; 
-  background: #FE320A; 
+  background: #1E90FF; 
   margin: 1vw 2vw; 
 }
 
@@ -62,7 +62,7 @@
   font-size: 2.8vw; 
   line-height: 3.4vw; 
   font-weight: 400; 
-  color: #1a1a1a; 
+  color: #fff; 
   margin: 0; 
   text-align: center; 
   max-width: 85%; 
@@ -88,7 +88,7 @@
   font-size: 1.6vw; 
   line-height: 2vw; 
   font-weight: 300; 
-  color: #666; 
+  color: #aaa; 
   margin: 0; 
 }
 
@@ -103,7 +103,7 @@
 .missionSection h3 { 
   font-size: 3vw; 
   font-weight: 400; 
-  color: #1a1a1a; 
+  color: #fff; 
   margin: 0; 
 }
 
@@ -123,7 +123,7 @@
   width: 12px; 
   height: 12px; 
   border-radius: 50%; 
-  background: #FE320A; 
+  background: #6EC1FF; 
   margin-top: 0.8vw; 
   flex-shrink: 0; 
 }
@@ -132,7 +132,7 @@
   font-size: 1.8vw; 
   line-height: 2.2vw; 
   font-weight: 300; 
-  color: #1a1a1a; 
+  color: #ccc; 
   margin: 0; 
 }
 
@@ -144,11 +144,22 @@
   width: 32vw; 
   height: 32vw; 
   border-radius: 50%;
-  background: linear-gradient(to top right, #ff2d03, #ff5c0b);
-  filter: blur(25px);
+  background: radial-gradient(circle, #1E90FF 0%, #0B1F3A 60%);
+  filter: blur(60px);
   animation: g 8s ease-in-out infinite alternate;
   z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.gooeyLogo {
+  width: 120px;
+  height: auto;
+  z-index: 2;
+  filter: brightness(0) invert(1);
+}
+
 
 @keyframes g {
   from { 
@@ -162,7 +173,7 @@
 }
 
 .bioHighlight {
-  color: #ff2a00;
+  color: #1E90FF;
   font-weight: 500;
 }
 

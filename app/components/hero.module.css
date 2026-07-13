@@ -1,4 +1,11 @@
-.page1{ min-height:100vh; background:#EFEAE3; padding:0 2vw; position:relative; color:#1a1a1a; }
+.page1{
+  min-height:100vh;
+  background:#000;
+  padding:0 2vw;
+  position:relative;
+  color:#fff;
+}
+
 .center{ height:65vh; display:flex; align-items:flex-end; justify-content:space-between; padding-bottom:2vw; position:relative; z-index:1; }
 .center::after {
   content: "";
@@ -21,14 +28,32 @@
 }
 .card img{ width:95%; aspect-ratio: 3 / 4; height:auto; border-radius:12px; object-fit:cover; background:#ddd; }
 .info h4{ font-size:1.1vw; margin:0.4vw 0 0; }
-.info p{ margin:0.2vw 0 0; color:#666; font-size:0.95vw; }
-.info p.designation {color: #1a1a1ace; font-weight: 500;}
+.info p{ 
+  margin:0.2vw 0 0; 
+  color:#aaa; 
+  font-size:0.95vw; 
+}
+
+.info p.designation { 
+  color:#6EC1FF; 
+  font-weight:500;
+}
+
 .heroShape{ position:absolute; left: 87%; top:22vh; width:26vw; height:20vw; transform:translateX(-50%); z-index:0; }
-.hero1{ position:absolute; inset:0; background:#FE320A; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; filter:blur(12px); opacity:0.6; animation: morph 8s ease-in-out infinite; }
+.hero1{
+  position:absolute;
+  inset:0;
+  background:#1E90FF;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  filter:blur(60px);
+  opacity:0.4;
+  animation: morph 8s ease-in-out infinite;
+}
+
 .hero2, .hero3{
   position:absolute; width:16vw; height:16vw; border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
-  background: linear-gradient(45deg, #FE320A, #fe3f0a, #ff5c0b);
-  filter: blur(20px);
+  background: linear-gradient(45deg, #1E90FF, #0B1F3A, #6EC1FF);
+  filter: blur(60px);
   animation: morph 6s ease-in-out infinite reverse;
   opacity:0.45;
 }
@@ -40,6 +65,7 @@
   margin-top: 11vw;
 }
 
+/*
 .lottieFacultyBg {
   position: absolute;
   top: 0;
@@ -58,6 +84,7 @@
   transform: scale(1.2) rotate(0deg);
 }
 
+*/
 .faculty {
   display: flex;
   gap: 2vw;
